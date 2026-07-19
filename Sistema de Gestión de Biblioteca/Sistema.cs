@@ -199,22 +199,26 @@ class program
                             Console.WriteLine($"ID:{us.IdUsuario}| Nombre: {us.Nombre}| Email: {us.Email}");
                         }
 
-                        List<Prestamo> prestamos = new List<Prestamo>();
+                        List<PrestamoDetalle> prestamos = new List<PrestamoDetalle>();
                         DB.Abrir();
-                        string pres = "SELECT * FROM Prestamos";
+                        string pres = @"SELECT P.IdPrestamo, P.IdLibro, P.IdUsuario, L.Titulo, U.Nombre, 
+                                      P.FechaPrestamo, P.FechaDevolucion
+                                        FROM Prestamos P
+                                        INNER JOIN Libros L ON P.IdLibro = L.IdLibro
+                                        INNER JOIN Usuarios U ON P.IdUsuario = U.IdUsuario";
                         SqlCommand Pres = new SqlCommand(pres, DB.Connection);
                         SqlDataReader PRE= Pres.ExecuteReader();
                         while (PRE.Read())
                         {
-                            prestamos.Add(new Prestamo
-                            {
+                            prestamos.Add(new PrestamoDetalle
+                            {        
                                 IdPrestamo = (int)PRE["IdPrestamo"],
-                                IdLibro = (int)PRE["IdLibro"],
-                                IdUsuario= (int)PRE["IdUsuario"],
+                                TituloLibro = PRE["Titulo"].ToString(),
+                                NombreUsuario = PRE["Nombre"].ToString(),
                                 FechaPrestamo = Convert.ToDateTime(PRE["FechaPrestamo"]),
                                 FechaDevolucion = PRE["FechaDevolucion"] == DBNull.Value
-                                                ? (DateTime?)null
-                                                : Convert.ToDateTime(PRE["FechaDevolucion"])
+                                                  ? (DateTime?)null
+                                                   : Convert.ToDateTime(PRE["FechaDevolucion"])
                             });
 
                         }
@@ -222,8 +226,9 @@ class program
                         Console.WriteLine("Lista de Prestamos");
                         foreach (var p in prestamos)
                         {
-                            Console.WriteLine($"ID Prestamo:{p.IdPrestamo}| ID Libro: {p.IdLibro}| Id Usuario: {p.IdUsuario}" +
-                                              $"| Fecha Prestamo: {p.FechaPrestamo}| Fecha Devolucion: {p.FechaDevolucion}");
+                            string devolucion = p.FechaDevolucion.HasValue ? p.FechaDevolucion.ToString() : "No devuelto";
+                            Console.WriteLine($"ID Prestamo: {p.IdPrestamo} | Libro: {p.TituloLibro} | Usuario: {p.NombreUsuario} " +
+                                              $"| Fecha Prestamo: {p.FechaPrestamo} | Fecha Devolucion: {devolucion}");
                         }
 
                     }
@@ -258,6 +263,14 @@ class program
 
     }
 
+}
+public class PrestamoDetalle
+{
+    public int IdPrestamo { get; set; }
+    public string TituloLibro { get; set; }
+    public string NombreUsuario { get; set; }
+    public DateTime FechaPrestamo { get; set; }
+    public DateTime? FechaDevolucion { get; set; }
 }
 
 public class Libro

@@ -57,3 +57,4 @@ C:\Users\carlo\OneDrive\Documentos\programacion practicas\Sistema de Gestión de
 C:\Users\carlo\OneDrive\Documentos\programacion practicas\Sistema de Gestión de Biblioteca\Sistema de Gestión de Biblioteca\obj\Debug\net10.0\Sistema de Gestión de Biblioteca.pdb
 C:\Users\carlo\OneDrive\Documentos\programacion practicas\Sistema de Gestión de Biblioteca\Sistema de Gestión de Biblioteca\obj\Debug\net10.0\Sistema de Gestión de Biblioteca.genruntimeconfig.cache
 C:\Users\carlo\OneDrive\Documentos\programacion practicas\Sistema de Gestión de Biblioteca\Sistema de Gestión de Biblioteca\obj\Debug\net10.0\ref\Sistema de Gestión de Biblioteca.dll
+C:\Users\carlo\OneDrive\Documentos\programacion practicas\Sistema de Gestión de Biblioteca\Sistema de Gestión de Biblioteca\obj\Debug\net10.0\Sistema de Gestión de Biblioteca.sourcelink.json
